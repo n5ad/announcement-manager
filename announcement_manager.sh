@@ -26,7 +26,7 @@
 #   to survive broken dpkg state after kernel updates on Raspberry Pi (kernel 6.18+).
 set -euo pipefail
 # CONFIG
-REPO_URL="https://github.com/n5ad/test.git"
+REPO_URL="https://github.com/n5ad/announcement-manager.git"
 TEMP_CLONE="/tmp/announcement-manager"
 TARGET_DIR="/usr/local/share/announcement-manager"
 APACHE_CONF="/etc/apache2/conf-available/announcement-manager.conf"
