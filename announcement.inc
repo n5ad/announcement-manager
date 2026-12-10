@@ -252,11 +252,12 @@ $("#upload_btn").click(function() {
         let hour = prompt("Hour: Which hour or range of hours do you want this to play?\n* = every hour\nsingle= 12\nselected= 6,10,16\nrange= 7-20\nevery 2 hours between selected = 7-19/2", "7-20"); if(hour===null) return;
         let dom = prompt("DOM: Which day or range of days do you want this to play?\n* = everyday\n1-31\nselected= 1,7,23\nrange= 12-18", "*"); if(dom===null) return;
         let month = prompt("Month: Which Months do you want this to play?\n* = every month\nJan = 1 Dec = 12", "*"); if(month===null) return;
-        let dow = prompt("DOW: Which Day or days of the week?\n* = every day\nS=Sun  M=Mon  T=Tue  W=Wed  TH=Thu  F=Fri  Sa=Sat\nExamples: M,W,F   M-F   Sa   TH,F\nSingle day (letter or number) = nth-week option", "*");; if(dow===null) return;
+        let dow = prompt("DOW: Which Day or days of the week?\n* = every day\nS=Sun  M=Mon  T=Tue  W=Wed  TH=Thu  F=Fri  Sa=Sat\nExamples: M,W,F   M-F   Sa   TH,F\nSingle day (letter or number) = nth-week option", "*"); if(dow===null) return;
         let week = "*";
         let useNth = false;
-        if (/^[1-7]$/.test(dow.trim())) {
-            week = prompt("Week of month?\n* = every week\5 = specific week", "*");
+        // Accept either a single number 1-7 OR a single letter/abbreviation (S, M, T, W, TH, F, Sa)
+        if (/^[1-7]$/.test(dow.trim()) || /^[A-Za-z]{1,3}$/.test(dow.trim())) {
+            week = prompt("Week of month?\n* = every week\n1-5 = specific week", "*");
             if (week === null) week = "*";
             week = week.trim();
             if (week !== "*" && week !== "" && /^[1-5]$/.test(week)) {
@@ -378,7 +379,7 @@ $("#upload_btn").click(function() {
                     let hour = prompt("Hour:", parts[1]); if(hour===null) return;
                     let dom = prompt("DOM:", parts[2]); if(dom===null) return;
                     let month = prompt("Month:", parts[3]); if(month===null) return;
-                    let dow = prompt("DOW:", parts[4]); if(dow===null) return;
+                    let dow = prompt("DOW (S M T W TH F Sa or numbers):", parts[4]); if(dow===null) return;
                     $.post("/announcement-manager/update_announcement.php", {
                         raw_line: c.raw,
                         min, hour, dom, month, dow
@@ -404,4 +405,3 @@ $("#upload_btn").click(function() {
     loadCronList();
 });
 </script>
-
