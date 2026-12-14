@@ -9,8 +9,9 @@ This feature was inspired by KD5FMU, Freddie Mac, the Ham Radio Crusader. His Au
 
 
 <img width="1465" height="746" alt="image" src="https://github.com/user-attachments/assets/e130075c-798a-4e56-8dd1-c07e3e7ccb5b" />
+<img width="1167" height="847" alt="image" src="https://github.com/user-attachments/assets/4673ab49-37a4-4cbc-9546-8fff91ec2764" />
 
-<img width="1443" height="906" alt="image" src="https://github.com/user-attachments/assets/9dc4bdab-b878-470d-a715-20be7b9d2a37" />
+
 
 Supermon is NOT a requirement for this program to work. It WAS made for supermon first, but Allmon3 was added to it. 
 So if you do not have Supermon 7.4+ installed, you will need to install apache2 to handle the scripts. Here is how you do that. You will NOT need to do this if Supermon7.4+ is installed as the apache2 handler will be installed with Supermon7.4+.  NOW TAKE NOTE: if you decide to install Supermon later, then you will need to run this installer again to update the control panel in Supermon for this to show up. 
