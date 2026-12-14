@@ -8,7 +8,7 @@ This works on rPi as well as dell wyse thin clients. if it has x86/amd or aarch 
 This feature was inspired by KD5FMU, Freddie Mac, the Ham Radio Crusader. His Audio_Convert and Playaudio script files are the basis for this feature.You do not need to install his versions before installing this as this will handle the install for its own needs. 
 
 
-<img width="793" height="921" alt="image" src="https://github.com/user-attachments/assets/db261b99-c880-411a-a583-7eaebfd77614" />
+<img width="1465" height="746" alt="image" src="https://github.com/user-attachments/assets/e130075c-798a-4e56-8dd1-c07e3e7ccb5b" />
 
 <img width="1443" height="906" alt="image" src="https://github.com/user-attachments/assets/9dc4bdab-b878-470d-a715-20be7b9d2a37" />
 
