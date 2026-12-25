@@ -486,27 +486,41 @@ EOF
     chmod 0440 "$SUDOERS_FILE"
     chown root:root "$SUDOERS_FILE"
     echo "Hardened sudoers file created successfully (no crontab / cp / chown / chmod)."
-# STEP 13. Use native ASL3 asl-tts + install voices with official tool
-echo_step "13. Setting up native ASL3 asl-tts and voices"
+# STEP 13. Force upgrade to asl3-tts 3.0 from the normal AllStarLink repo
+echo_step "13. Forcing asl3-tts 3.0 (normal repo) and installing voices"
 
-# Install the official ASL3 TTS package if missing
-if ! command -v asl-tts >/dev/null 2>&1 && ! dpkg -l asl3-tts 2>/dev/null | grep -q '^ii'; then
-    echo "Installing asl3-tts package..."
-    apt install -y asl3-tts || error "Failed to install asl3-tts. Check that the AllStarLink repo is enabled."
+# Make sure we are on the normal/main AllStarLink repo
+if command -v asl-repo-switch >/dev/null 2>&1; then
+    echo "Ensuring AllStarLink repository is on main..."
+    asl-repo-switch -l main || warn "asl-repo-switch failed — continuing"
 else
-    echo "asl3-tts is already installed → skipping apt install"
+    warn "asl-repo-switch not found. Make sure the normal AllStarLink repo is enabled."
 fi
 
+apt update || warn "apt update failed — continuing anyway"
+
+# Remove any existing asl3-tts (old 2.x or otherwise)
+if dpkg -l asl3-tts 2>/dev/null | grep -q '^ii'; then
+    echo "Removing existing asl3-tts package..."
+    apt remove -y asl3-tts || warn "apt remove asl3-tts failed"
+    apt autoremove -y || true
+fi
+
+# Force install of the current package from the normal repo
+echo "Installing asl3-tts (expecting 3.x)..."
+apt install -y asl3-tts || error "Failed to install asl3-tts. Check that the AllStarLink repo is enabled."
+
+# Show what we actually got
+dpkg -l asl3-tts || true
+echo "Installed version:"
+dpkg -s asl3-tts 2>/dev/null | grep -E '^(Version|Package):' || true
+
 # Install recommended voices using the official asl-tts-voice tool
-# (amy-low / norman are usually already present; others are added as needed)
+# (amy-low is no longer the package default; we still want it plus Norman and the others)
 echo "Installing recommended voices via asl-tts-voice..."
 for voice in en_US-amy-low en_US-lessac-low en_US-joe-medium en_US-kristin-medium en_US-ryan-low en_US-norman-medium; do
-    if [[ ! -e "/var/lib/piper-tts/${voice}.onnx" ]]; then
-        echo "Installing voice: $voice"
-        asl-tts-voice install "$voice" || warn "Failed to install $voice (it may not exist or the tool is unavailable)"
-    else
-        echo "Voice $voice already present → skipping"
-    fi
+    echo "Installing voice: $voice"
+    asl-tts-voice install "$voice" || warn "Failed to install $voice (it may not exist yet or the tool is unavailable)"
 done
 
 echo "ASL3 TTS voices ready in /var/lib/piper-tts"
