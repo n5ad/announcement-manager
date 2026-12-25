@@ -41,6 +41,7 @@
             <option value="/var/lib/piper-tts/en_US-kristin-medium.onnx">Kristin (Medium, American female)</option>
             <option value="/var/lib/piper-tts/en_US-libritts_r-medium.onnx">Libritts_r (Medium, multi-speaker)</option>
             <option value="/var/lib/piper-tts/en_US-ryan-low.onnx">Ryan (Low, American male)</option>
+            <option value="/var/lib/piper-tts/en-US-norman-medium.onnx">Norman (Medium, American male)</option>
         </select>
         <br><br>
      
